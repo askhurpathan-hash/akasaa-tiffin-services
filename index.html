@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#263f31">
+<title>AKASAA — Homemade Food, Made With Love</title>
+<style>
+:root{--forest:#263f31;--green:#496c50;--sage:#e8efe4;--cream:#fbf7ef;--paper:#fffdf9;--peach:#f6e5d8;--orange:#d97945;--ink:#26332a;--muted:#69756b;--line:#e9e2d7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}
+.topline{background:var(--forest);color:#fff;text-align:center;padding:8px 12px;font-size:12px;letter-spacing:.4px}
+header{background:rgba(251,247,239,.96);position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{max-width:1160px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font:700 29px Georgia,serif;letter-spacing:3px;color:var(--forest);margin:0}.brand small{display:block;font:10px Arial,sans-serif;letter-spacing:2px;color:var(--muted);text-align:center;margin-top:-2px}
+.navlinks{display:flex;align-items:center;gap:22px;font-size:13px;color:#526257}.navlinks a:hover{color:var(--orange)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;background:var(--forest);color:#fff;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 5px 0 #1c3024;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #1c3024;background:var(--green)}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #1c3024}
+.btn.light{background:#fff;color:var(--forest);box-shadow:0 4px 0 #d9ded4}.btn.light:hover{background:#f7f9f5}.btn.orange{background:var(--orange);box-shadow:0 5px 0 #a8542d}.btn.orange:hover{background:#c86936}
+.wrap{max-width:1160px;margin:auto;padding:0 22px}
+.hero{min-height:550px;display:grid;grid-template-columns:1fr 1.02fr;align-items:center;gap:30px;padding:55px 0 48px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#e8efe4;color:var(--green);border-radius:99px;padding:7px 13px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.hero h1{font:700 clamp(42px,5.4vw,68px)/1.03 Georgia,serif;color:var(--forest);margin:18px 0 15px;letter-spacing:-1.5px}.hero h1 em{color:var(--orange);font-style:normal}
+.hero p{color:var(--muted);max-width:440px;font-size:16px;line-height:1.75}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:24px}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:27px;color:#647166;font-size:12px}.trust span{display:flex;align-items:center;gap:6px}
+.hero-visual{position:relative;min-height:440px;border-radius:34px;overflow:hidden;background:#d8dfd0;box-shadow:0 22px 55px #263f3125}
+.hero-visual img{width:100%;height:100%;min-height:440px;object-fit:cover;display:block}
+.photo-label{position:absolute;left:18px;bottom:18px;background:#fffdf0ed;border-radius:18px;padding:13px 17px;box-shadow:0 8px 22px #0002}.photo-label b{display:block;color:var(--forest);font:700 17px Georgia,serif}.photo-label small{color:var(--muted)}
+.sticker{position:absolute;right:17px;top:17px;background:var(--orange);color:white;border-radius:50%;width:86px;height:86px;display:grid;place-items:center;text-align:center;font-weight:800;font-size:12px;line-height:1.2;transform:rotate(9deg);box-shadow:0 6px 15px #0002}
+.strip{background:var(--forest);color:#fff;padding:16px 0}.strip-inner{display:flex;justify-content:space-around;gap:14px;flex-wrap:wrap;text-align:center;font-size:13px;letter-spacing:.3px}.strip b{color:#f4c9a9}
+.section{padding:72px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 30px}.kicker{font-size:11px;color:var(--orange);font-weight:800;letter-spacing:2px;text-transform:uppercase}.section h2{font:700 clamp(30px,4vw,43px)/1.1 Georgia,serif;color:var(--forest);margin:9px 0 10px}.section-head p{color:var(--muted);margin:0}
+.meal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.meal-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 9px 25px #263f310b;transition:.25s}.meal-card:hover{transform:translateY(-6px);box-shadow:0 16px 35px #263f3118}
+.meal-card img{width:100%;height:205px;object-fit:cover;display:block}.meal-content{padding:19px}.meal-content h3{font:700 21px Georgia,serif;color:var(--forest);margin:0 0 5px}.meal-content p{font-size:13px;color:var(--muted);margin:0 0 14px}.price-line{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-size:24px;font-weight:800;color:var(--green)}.price small{font-size:11px;font-weight:400;color:var(--muted)}
+.plan-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:20px}.plan-card{border-radius:25px;padding:27px;background:var(--sage);border:1px solid #dbe5d7;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}.plan-card.peach{background:var(--peach);border-color:#f0d8c8}.plan-card h3{font:700 27px Georgia,serif;color:var(--forest);margin:8px 0}.plan-card p{color:#647166;max-width:440px}.plan-card .big{font-size:30px;font-weight:800;color:var(--forest);line-height:1.1}.plan-card .plan-emoji{font-size:34px}
+.monthly-pricing-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 18px}
+.monthly-tier{background:rgba(255,253,249,0.88);border:1px solid #ebd1bf;border-radius:18px;padding:14px 15px}
+.monthly-tier .tier-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:3px 9px;border-radius:99px;margin-bottom:6px}
+.monthly-tier .tier-tag.veg{background:#e4efe0;color:var(--green)}
+.monthly-tier .tier-tag.nonveg{background:#fbe3d4;color:#b85625}
+.monthly-tier .tier-sub{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.plan-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.plan-actions .btn{flex:1 1 auto;padding:12px 16px;font-size:13px}
+.order-section{background:#eef2e9;border-top:1px solid #e1e8dc;border-bottom:1px solid #e1e8dc}
+.order-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:start}
+.order-intro{position:sticky;top:100px}.order-intro h2{font-size:42px}.order-intro p{color:var(--muted)}.mini-panda{font-size:65px;margin-top:18px}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:25px;box-shadow:0 15px 40px #263f3110}
+.form-card h3{font:700 25px Georgia,serif;color:var(--forest);margin:0 0 5px}.form-sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+label{display:block;font-size:12px;font-weight:800;color:#526257;margin:13px 0 6px}
+input,select,textarea{width:100%;border:1px solid #dfe4dc;background:#fffefa;border-radius:12px;padding:13px 14px;font:14px Arial,sans-serif;color:var(--ink);transition:.2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#789879;box-shadow:0 0 0 4px #dcebdc}
+textarea{min-height:78px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.choice-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{border:1.5px solid var(--line);border-radius:15px;padding:14px;background:#fff;cursor:pointer;display:flex;align-items:center;gap:10px;transition:.2s}.choice input{width:auto;accent-color:var(--green)}.choice strong{display:block;color:var(--forest)}.choice small{display:block;color:var(--muted);font-size:11px}.choice:has(input:checked){border-color:var(--green);background:#eff5eb;box-shadow:0 0 0 3px #e0ebdc}
+.form-submit{width:100%;margin-top:19px;padding:16px;font-size:15px}.tiny-note{font-size:11px;color:var(--muted);text-align:center;margin:12px 0 0}
+.feedback{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:25px;display:flex;align-items:center;justify-content:space-between;gap:20px}.feedback h3{font:700 25px Georgia,serif;color:var(--forest);margin:0 0 5px}.feedback p{margin:0;color:var(--muted);font-size:13px}
+footer{background:var(--forest);color:#eaf0e8;padding:35px 0 24px}.footer-inner{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.footer-brand{font:700 27px Georgia,serif;letter-spacing:3px}.footer-muted{color:#c0cfc1;font-size:13px}.footer-bottom{border-top:1px solid #ffffff25;margin-top:24px;padding-top:17px;color:#c0cfc1;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#toastMessage{position:fixed;top:88px;left:50%;transform:translate(-50%,-15px);z-index:90;background:var(--forest);color:white;border-radius:30px;padding:10px 17px;font-weight:700;font-size:13px;box-shadow:0 6px 22px #0002;opacity:0;pointer-events:none;transition:.25s;text-align:center;width:max-content;max-width:90vw}#toastMessage.show{opacity:1;transform:translate(-50%,0)}
+#foodRain{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden}.foodDrop{position:absolute;top:-50px;font-size:clamp(24px,4vw,38px);animation:foodFall 1.8s ease-in forwards;filter:drop-shadow(0 3px 3px #0002)}
+@keyframes foodFall{0%{transform:translateY(-8vh) rotate(0);opacity:0}12%{opacity:1}100%{transform:translateY(110vh) rotate(400deg);opacity:0}}
+@keyframes bob{50%{transform:translateY(-7px) rotate(4deg)}}
+@media(max-width:860px){.plan-grid{grid-template-columns:1fr}}
+@media(max-width:800px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:35px 0}.hero-visual,.hero-visual img{min-height:320px}.meal-grid{grid-template-columns:1fr 1fr}.order-layout{grid-template-columns:1fr}.order-intro{position:static}.order-intro .mini-panda{display:none}}
+@media(max-width:560px){.wrap{padding:0 15px}.nav{padding:10px 15px}.nav .btn{padding:10px 15px;font-size:12px}.brand{font-size:25px}.hero h1{font-size:45px}.hero-visual,.hero-visual img{min-height:285px}.section{padding:52px 0}.meal-grid,.plan-grid,.monthly-pricing-split{grid-template-columns:1fr}.meal-card img{height:215px}.grid{grid-template-columns:1fr}.form-card{padding:18px}.feedback{align-items:flex-start;flex-direction:column}.choice-row{gap:8px}.choice{padding:10px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+.daily-menu{background:#fffaf1;border:1px solid #eadfce;border-radius:28px;padding:28px;box-shadow:0 14px 35px #263f310b}
+.menu-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.menu-date{font-size:12px;color:var(--muted);background:#f1eee5;border-radius:99px;padding:7px 12px}
+.menu-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.menu-tile{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;min-height:150px}
+.menu-tile h3{font:700 22px Georgia,serif;color:var(--forest);margin:0 0 8px}
+.menu-dish{font-size:15px;color:#59675b;white-space:pre-line;min-height:48px}
+.menu-tile .menu-icon{font-size:28px}
+.menu-admin{margin-top:18px;padding:17px;background:#edf2e9;border-radius:18px}
+.menu-admin summary{cursor:pointer;color:var(--forest);font-weight:800}
+.menu-admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.menu-admin label{margin-top:7px}
+.menu-admin textarea{min-height:75px}
+.menu-admin-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.menu-help{font-size:11px;color:#69756b;margin:8px 0 0}
+.panda-mascot{position:relative;width:76px;height:72px;flex:0 0 76px;filter:drop-shadow(0 5px 5px #263f3122);animation:pandaFloat 2.8s ease-in-out infinite}
+.panda-ear{position:absolute;top:2px;width:28px;height:28px;background:#202b25;border-radius:50%}
+.panda-ear.left{left:4px}.panda-ear.right{right:4px}
+.panda-head{position:absolute;left:9px;top:8px;width:58px;height:56px;background:#fff;border:2px solid #e5e5df;border-radius:48% 48% 46% 46%;z-index:2}
+.panda-eye{position:absolute;top:19px;width:13px;height:18px;background:#253129;border-radius:50%;transform:rotate(24deg)}
+.panda-eye.left{left:9px}.panda-eye.right{right:9px;transform:rotate(-24deg)}
+.panda-eye:after{content:"";position:absolute;top:3px;left:3px;width:4px;height:5px;background:#fff;border-radius:50%}
+.panda-nose{position:absolute;left:24px;top:35px;width:9px;height:6px;background:#253129;border-radius:50%}
+.panda-mouth{position:absolute;left:27px;top:40px;width:4px;height:6px;border-right:1.5px solid #253129;border-bottom:1.5px solid #253129;border-radius:0 0 5px}
+.panda-cheek{position:absolute;top:36px;width:9px;height:5px;background:#f3b7a8;border-radius:50%;opacity:.8}
+.panda-cheek.left{left:5px}.panda-cheek.right{right:5px}
+@keyframes pandaFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+
+.roaming-stage{position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden}
+.cute-visitor{position:fixed;bottom:16px;display:flex;align-items:flex-end;gap:10px;pointer-events:none;opacity:0;visibility:hidden;z-index:95;transition:transform .7s cubic-bezier(.34,1.56,.64,1),opacity .45s ease,visibility .45s ease}
+.cute-visitor.left-side{left:18px;transform:translateX(-140%) scale(.9)}
+.cute-visitor.left-side.active{opacity:1;visibility:visible;transform:translateX(0) scale(1)}
+.cute-visitor.right-side{right:18px;transform:translateX(140%) scale(.9)}
+.cute-visitor.right-side.active{opacity:1;visibility:visible;transform:translateX(0) scale(1)}
+.cute-visitor.bottom-center{left:50%;transform:translate(-50%,140%) scale(.9)}
+.cute-visitor.bottom-center.active{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
+.visitor-bubble{background:#fffdf9;color:var(--forest);border:1.5px solid #dce8d9;border-radius:16px 16px 16px 4px;padding:9px 13px;font-size:12px;font-weight:700;line-height:1.4;max-width:205px;box-shadow:0 8px 22px #263f3122}
+.right-side .visitor-bubble{border-radius:16px 16px 4px 16px}
+.bottom-center .visitor-bubble{border-radius:16px 16px 4px 16px;margin-bottom:44px}
+.cute-visitor.active .visitor-bubble{animation:bubblePop .35s ease}
+
+.bunny-art{position:relative;width:74px;height:94px;flex:0 0 74px;filter:drop-shadow(0 6px 8px #263f3124);animation:bunnyHop 1.4s ease-in-out infinite}
+.bunny-ear{position:absolute;top:2px;width:18px;height:44px;background:#fff;border:2px solid #eadfd5;border-radius:50% 50% 40% 40%;transform-origin:bottom center}
+.bunny-ear.left{left:14px;transform:rotate(-10deg);animation:earWiggleL 2.2s ease-in-out infinite}
+.bunny-ear.right{right:14px;transform:rotate(12deg);animation:earWiggleR 2.2s ease-in-out infinite}
+.bunny-ear:after{content:"";position:absolute;inset:7px 4px 8px;background:#f9c5c9;border-radius:50%}
+.bunny-head{position:absolute;left:7px;bottom:4px;width:60px;height:54px;background:#fff;border:2px solid #eadfd5;border-radius:50% 50% 46% 46%;z-index:2}
+.bunny-eye{position:absolute;top:19px;width:8px;height:10px;background:#26332a;border-radius:50%}
+.bunny-eye.left{left:14px}.bunny-eye.right{right:14px}
+.bunny-eye:after{content:"";position:absolute;top:2px;left:2px;width:3px;height:3px;background:#fff;border-radius:50%}
+.bunny-nose{position:absolute;left:25px;top:29px;width:8px;height:6px;background:#f28b96;border-radius:50%}
+.bunny-mouth{position:absolute;left:22px;top:33px;width:14px;height:7px}
+.bunny-mouth:before,.bunny-mouth:after{content:"";position:absolute;top:0;width:7px;height:6px;border-bottom:2px solid #5c4d49;border-radius:0 0 8px 8px}
+.bunny-mouth:before{left:0}.bunny-mouth:after{right:0}
+.bunny-cheek{position:absolute;top:28px;width:10px;height:6px;background:#ffb7be;border-radius:50%;opacity:.85}
+.bunny-cheek.left{left:7px}.bunny-cheek.right{right:7px}
+.bunny-carrot{position:absolute;right:-4px;bottom:4px;font-size:20px;transform:rotate(-20deg);z-index:3}
+
+.tomato-art{position:relative;width:68px;height:68px;flex:0 0 68px;filter:drop-shadow(0 6px 8px #8c24192b);animation:veggieWobble 1.6s ease-in-out infinite}
+.tomato-stem{position:absolute;top:2px;left:50%;transform:translateX(-50%);width:28px;height:12px;z-index:3}
+.tomato-stem:before,.tomato-stem:after{content:"";position:absolute;top:2px;width:14px;height:8px;background:#3e7d44;border-radius:10px 2px 10px 2px}
+.tomato-stem:before{left:0;transform:rotate(-18deg)}.tomato-stem:after{right:0;transform:rotate(18deg) scaleX(-1)}
+.tomato-body{position:absolute;bottom:2px;left:3px;width:62px;height:56px;background:radial-gradient(circle at 30% 28%,#ff786b,#e5392c 58%,#b92217);border-radius:48% 48% 45% 45%;border:2px solid #b52419}
+.tomato-shine{position:absolute;top:9px;left:11px;width:12px;height:7px;background:rgba(255,255,255,.55);border-radius:50%;transform:rotate(-28deg)}
+.veggie-eye{position:absolute;top:22px;width:7px;height:9px;background:#261a18;border-radius:50%}
+.veggie-eye.left{left:15px}.veggie-eye.right{right:15px}
+.veggie-eye:after{content:"";position:absolute;top:1.5px;left:1.5px;width:2.5px;height:2.5px;background:#fff;border-radius:50%}
+.veggie-cheek{position:absolute;top:30px;width:9px;height:5px;background:#ff9ea6;border-radius:50%;opacity:.9}
+.veggie-cheek.left{left:8px}.veggie-cheek.right{right:8px}
+.veggie-smile{position:absolute;left:50%;top:31px;transform:translateX(-50%);width:12px;height:7px;border-bottom:2.2px solid #261a18;border-radius:0 0 12px 12px}
+
+.cucumber-art{position:relative;width:54px;height:82px;flex:0 0 54px;filter:drop-shadow(0 6px 8px #263f3129);animation:veggieWobble 1.8s ease-in-out infinite}
+.cucumber-body{position:absolute;inset:4px 6px 2px;background:linear-gradient(135deg,#78bd57 0%,#4b9436 65%,#377526 100%);border:2px solid #356e25;border-radius:26px 26px 24px 24px;overflow:hidden}
+.cucumber-stripe{position:absolute;top:8px;bottom:8px;width:3px;background:rgba(210,245,180,.28);border-radius:99px}
+.cucumber-stripe.s1{left:8px}.cucumber-stripe.s2{right:8px}
+.cucumber-flower{position:absolute;top:0;left:50%;transform:translateX(-50%);width:14px;height:8px;background:#f7d046;border-radius:50%}
+.cucumber-art .veggie-eye{top:28px}.cucumber-art .veggie-eye.left{left:10px}.cucumber-art .veggie-eye.right{right:10px}
+.cucumber-art .veggie-cheek{top:37px;background:#f6a5a5}.cucumber-art .veggie-cheek.left{left:4px}.cucumber-art .veggie-cheek.right{right:4px}
+.cucumber-art .veggie-smile{top:38px}
+
+.aloo-art{position:relative;width:64px;height:74px;flex:0 0 64px;filter:drop-shadow(0 6px 8px #6b4c2a2e);animation:veggieWobble 1.65s ease-in-out infinite}
+.aloo-body{position:absolute;inset:3px 4px;background:radial-gradient(circle at 34% 26%,#f0cf99,#d6a360 62%,#b8813f);border:2px solid #9c6a2e;border-radius:52% 48% 54% 46% / 46% 52% 48% 54%;overflow:hidden}
+.aloo-spot{position:absolute;background:rgba(138,89,34,.32);border-radius:50%}
+.aloo-spot.p1{top:10px;left:13px;width:5px;height:3px;transform:rotate(-15deg)}
+.aloo-spot.p2{top:13px;right:11px;width:4px;height:4px}
+.aloo-spot.p3{bottom:10px;left:16px;width:6px;height:3px;transform:rotate(12deg)}
+.aloo-spot.p4{bottom:12px;right:14px;width:4px;height:3px}
+.aloo-art .veggie-eye{top:24px}.aloo-art .veggie-eye.left{left:13px}.aloo-art .veggie-eye.right{right:13px}
+.aloo-art .veggie-cheek{top:33px;background:#f59b94}.aloo-art .veggie-cheek.left{left:7px}.aloo-art .veggie-cheek.right{right:7px}
+.aloo-art .veggie-smile{top:34px}
+
+@keyframes bunnyHop{0%,100%{transform:translateY(0) rotate(-2deg)}45%{transform:translateY(-11px) rotate(2deg)}}
+@keyframes earWiggleL{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(-20deg)}}
+@keyframes earWiggleR{0%,100%{transform:rotate(12deg)}50%{transform:rotate(22deg)}}
+@keyframes veggieWobble{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+@keyframes bubblePop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+
+@media(max-width:600px){
+  .menu-columns,.menu-admin-grid{grid-template-columns:1fr}.daily-menu{padding:18px}.menu-tile{min-height:125px}
+  .cute-visitor{bottom:12px;gap:8px;max-width:calc(100vw - 24px)}
+ </head>
+<body>
+<div class="topline">Freshly cooked with care • Veg & Non-veg • Dehradun</div>
+<header><nav class="nav">
+<a href="#home" aria-label="Akasaa home"><p class="brand">AKASAA<small>HOMEMADE TIFFIN SERVICE</small></p></a>
+<div class="navlinks"><a href="#today-menu">Today&#39;s Menu</a><a href="#meals">Our Meals</a><a href="#plans">Meal Plans</a><a href="#order">How to Order</a><a href="#contact">Contact</a></div>
+<a class="btn" href="#order">Order your meal <span>↗</span></a>
+</nav></header>
+<main>
+<section class="wrap hero" id="home">
+<div>
+<span class="eyebrow">♡ Homemade • Fresh • Comforting</span>
+<h1>A little taste of <em>home,</em> wherever you are.</h1>
+<p>Freshly prepared meals, familiar flavours and the comfort of ghar ka khana. Choose your meal and get it delivered to your home, PG or office in our service area.</p>
+<div class="hero-actions"><a class="btn orange" href="#order">I'm hungry — Order now</a><a class="btn light" href="#meals">Explore meals ↓</a></div>
+<div class="trust"><span>🥗 Freshly prepared</span><span>♡ Homely taste</span><span>🏡 Home delivery available</span></div>
+</div>
+<div class="hero-visual">
+<img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=85" alt="Fresh colourful homemade meal bowl">
+<div class="sticker">MADE WITH<br>LOVE ♡</div><div class="photo-label"><b>Good food. Happy mood.</b><small>Your everyday comfort meal</small></div>
+</div>
+</section>
+<div class="strip"><div class="wrap strip-inner"><span>♡ <b>HOME-COOKED</b> COMFORT</span><span>🥬 VEG & NON-VEG OPTIONS</span><span>✦ DAILY • WEEKLY • MONTHLY</span><span>♡ BULK ORDERS WELCOME</span></div></div>
+
+<section class="section wrap" id="today-menu">
+  <div class="section-head"><span class="kicker">Fresh from our kitchen</span><h2>Today's menu, made with love.</h2><p>See what's cooking for lunch and dinner. Menu may change based on fresh ingredients.</p></div>
+  <div class="daily-menu">
+    <div class="menu-top"><div><span class="kicker">AKASAA daily specials</span><h2 style="font-size:30px;margin:5px 0">What's cooking today? ♡</h2></div><span class="menu-date" id="menuDate">Today's menu</span></div>
+    <div class="menu-columns">
+      <article class="menu-tile"><div class="menu-icon">☀️ 🍱</div><h3>Lunch menu</h3><div class="menu-dish" id="lunchDish">Today's lunch menu will be updated here.</div></article>
+      <article class="menu-tile"><div class="menu-icon">🌙 🍽️</div><h3>Dinner menu</h3><div class="menu-dish" id="dinnerDish">Today's dinner menu will be updated here.</div></article>
+    </div>
+    <details class="menu-admin">
+      <summary>✏️ AKASAA kitchen: Update today's menu</summary>
+      <div class="menu-admin-grid">
+        <div><label for="editLunch">TODAY'S LUNCH</label><textarea id="editLunch" placeholder="Example: Rajma, rice, 4 roti, salad"></textarea></div>
+        <div><label for="editDinner">TODAY'S DINNER</label><textarea id="editDinner" placeholder="Example: Chicken curry, rice, 4 roti, raita"></textarea></div>
+      </div>
+      <div class="menu-admin-actions"><button class="btn" type="button" id="saveMenu">Save today's menu ♡</button><button class="btn light" type="button" id="resetMenu">Clear menu</button></div>
+      <p class="menu-help">This simple version saves menu updates in this browser only. To show your new menu automatically on every customer's phone, the website needs a shared online database/admin panel.</p>
+    </details>
+  </div>
+</section>
+
+<section class="section wrap" id="meals">
+<div class="section-head"><span class="kicker">A little something delicious</span><h2>Find your kind of comfort.</h2><p>Simple, satisfying meals made for your everyday cravings.</p></div>
+<div class="meal-grid">
+<article class="meal-card"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="Fresh vegetarian meal with vegetables"><div class="meal-content"><h3>Everyday Veg Meal</h3><p>A comforting homemade veg meal for your daily routine.</p><div class="price-line"><span class="price">₹80 <small>/ meal</small></span><a class="btn" href="#order" data-pick="Veg">Choose veg</a></div></div></article>
+<article class="meal-card"><img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=85" alt="Chicken curry meal"><div class="meal-content"><h3>Chicken Meal</h3><p>A hearty non-veg option for when you want something special.</p><div class="price-line"><span class="price">₹130 <small>/ meal</small></span><a class="btn" href="#order" data-pick="Non-veg">Choose non-veg</a></div></div></article>
+<article class="meal-card"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=85" alt="Colourful fresh meal spread"><div class="meal-content"><h3>Special & Bulk Orders</h3><p>Planning a get-together? Ask us about custom meals and larger orders.</p><div class="price-line"><span class="price">Let's plan</span><a class="btn" href="#order" data-pick="Veg">Enquire now</a></div></div></article>
+</div>
+</section>
+
+<section class="section" style="background:#f4eee4" id="plans"><div class="wrap">
+<div class="section-head"><span class="kicker">Make mealtime easy</span><h2>Your routine, your meal plan.</h2><p>Choose a plan that works with your week or month. Select your preference below to get started.</p></div>
+<div class="plan-grid">
+<div class="plan-card">
+  <div>
+    <span class="plan-emoji">📅</span>
+    <h3>Weekly Meal Plan</h3>
+    <p>Enjoy regular homemade meals through the week. Choose veg or non-veg and pay weekly with flexible scheduling.</p>
+  </div>
+  <div class="plan-actions" style="margin-top:20px">
+    <a href="#order" class="btn" data-type="Weekly plan">Ask about weekly plan ↗</a>
+  </div>
+</div>
+<div class="plan-card peach">
+  <div>
+    <span class="plan-emoji">💚</span>
+    <h3>Monthly Meal Plan</h3>
+    <p>Make everyday meals simpler with our wholesome ghar ka khana monthly subscription.</p>
+    <div class="monthly-pricing-split">
+      <div class="monthly-tier">
+        <span class="tier-tag veg">🥗 Veg Plan</span>
+        <div class="big">₹4,599 <small style="font-size:12px;font-weight:400">/ month</small></div>
+        <span class="tier-sub">Fresh daily veg tiffin</span>
+      </div>
+      <div class="monthly-tier">
+        <span class="tier-tag nonveg">🍗 Non-Veg Plan</span>
+        <div class="big">₹5,999 <small style="font-size:12px;font-weight:400">/ month</small></div>
+        <span class="tier-sub">Includes regular chicken & egg specials</span>
+      </div>
+    </div>
+  </div>
+  <div class="plan-actions">
+    <a href="#order" class="btn" data-type="Monthly plan" data-pick="Veg">Choose Veg Monthly ↗</a>
+    <a href="#order" class="btn orange" data-type="Monthly plan" data-pick="Non-veg">Choose Non-Veg Monthly ↗</a>
+  </div>
+</div>
+</div></section>
+
+<section class="section order-section" id="order"><div class="wrap order-layout">
+<div class="order-intro"><span class="kicker">Your next yummy meal</span><h2>Let's get your meal to you.</h2><p>Just a few details and your order request will be ready to send to our WhatsApp. We'll confirm availability and delivery details with you.</p><div class="mini-panda">🐼</div><p><b style="color:var(--forest)">Panda's little reminder:</b><br>Good food is always a good idea! 💚</p></div>
+<div class="form-card"><h3>Place your order ♡</h3><p class="form-sub">Fill in your details below. We'll take it from there!</p>
+<form id="orderForm">
+<div class="grid"><div><label for="name">YOUR NAME *</label><input id="name" required autocomplete="name" placeholder="What should we call you?"></div><div><label for="phone">MOBILE NUMBER *</label><input id="phone" required type="tel" autocomplete="tel" placeholder="Your contact number"></div></div>
+<label>CHOOSE YOUR MEAL *</label><div class="choice-row">
+<label class="choice"><input type="radio" name="food" value="Veg" checked><span>🥗 <strong>Veg</strong><small>Fresh & homely (₹4,599/mo)</small></span></label>
+<label class="choice"><input type="radio" name="food" value="Non-veg"><span>🍗 <strong>Non-veg</strong><small>Chicken & more (₹5,999/mo)</small></span></label>
+</div>
+<div class="grid"><div><label for="orderType">ORDER TYPE *</label><select id="orderType" required><option value="Single meal">Single meal</option><option value="Weekly plan">Weekly plan</option><option value="Monthly plan">Monthly plan</option><option value="Bulk / party order">Bulk / party order</option></select></div><div><label for="time">MEAL TIME *</label><select id="time" required><option>Lunch</option><option>Dinner</option><option>Other / special order</option></select></div></div>
+<div class="grid"><div><label for="quantity">QUANTITY / PLATES *</label><input id="quantity" required type="number" min="1" value="1"></div><div><label for="date">REQUIRED DATE *</label><input id="date" required type="date"></div></div>
+<div class="grid"><div><label for="deliveryPlace">DELIVER TO *</label><select id="deliveryPlace" required><option>Home</option><option>PG / Hostel</option><option>Office</option><option>Other</option></select></div><div><label for="deliveryTime">WHAT TIME DO YOU NEED IT? *</label><input id="deliveryTime" required type="time"></div></div>
+<label for="address">DELIVERY ADDRESS *</label><textarea id="address" required autocomplete="street-address" placeholder="House / flat / PG / office, area, landmark"></textarea>
+<label for="notes">ANYTHING ELSE? (OPTIONAL)</label><textarea id="notes" placeholder="Any special request or landmark..."></textarea>
+<button class="btn orange form-submit" type="submit">Send my order request on WhatsApp ♡</button><p class="tiny-note">Home delivery is available in our service area. Requested time is subject to availability and AKASAA confirmation.</p>
+</form></div>
+</div></section>
+<section class="section wrap" id="contact"><div class="feedback"><div><span class="kicker">We'd love to hear from you</span><h3>A little note for AKASAA?</h3><p>Questions, feedback or a special food request? Send us a WhatsApp message.</p></div><a class="btn" href="https://wa.me/919456553818" target="_blank" rel="noopener">Chat with us on WhatsApp ↗</a></div></section>
+</main>
+<footer><div class="wrap"><div class="footer-inner"><div><div class="footer-brand">AKASAA ♡</div><p class="footer-muted">Homemade Tiffin Service<br>Fresh food, made with care.</p></div><div><b>Say hello</b><p class="footer-muted">WhatsApp: +91 94565 53818<br>Serving: GMS Road, Dehradun</p></div><div><b>Quick links</b><p class="footer-muted"><a href="#today-menu">Today&#39;s menu</a><br><a href="#meals">Our meals</a><br><a href="#plans">Meal plans</a><br><a href="#order">Order now</a></p></div></div><div class="footer-bottom"><span>© AKASAA Homemade Tiffin Service</span><span>Made with ♡ for people who love ghar ka khana.</span></div></div></footer>
+<div id="toastMessage" role="status" aria-live="polite"></div><div id="foodRain" aria-hidden="true"></div>
+<div class="roaming-stage" aria-live="polite">
+  <div class="cute-visitor right-side" id="pandaVisitor">
+    <span class="visitor-bubble" id="pandaBubble">Psst... ghar jaisa khana? 💚</span>
+    <span class="panda-mascot" id="pandaFace" aria-label="Cute panda mascot">
+      <i class="panda-ear left"></i><i class="panda-ear right"></i>
+      <i class="panda-head">
+        <i class="panda-eye left"></i><i class="panda-eye right"></i>
+        <i class="panda-nose"></i><i class="panda-mouth"></i>
+        <i class="panda-cheek left"></i><i class="panda-cheek right"></i>
+      </i>
+    </span>
+  </div>
+
+  <div class="cute-visitor left-side" id="bunnyVisitor">
+    <div class="bunny-art">
+      <i class="bunny-ear left"></i><i class="bunny-ear right"></i>
+      <div class="bunny-head">
+        <i class="bunny-eye left"></i><i class="bunny-eye right"></i>
+        <i class="bunny-nose"></i><i class="bunny-mouth"></i>
+        <i class="bunny-cheek left"></i><i class="bunny-cheek right"></i>
+      </div>
+      <span class="bunny-carrot">🥕</span>
+    </div>
+    <span class="visitor-bubble" id="bunnyBubble">Hop hop! Fresh ghar ka khana ready hai! 🐰✨</span>
+  </div>
+
+  <div class="cute-visitor bottom-center" id="tomatoVisitor">
+    <div class="tomato-art">
+      <i class="tomato-stem"></i>
+      <div class="tomato-body">
+        <i class="tomato-shine"></i>
+        <i class="veggie-eye left"></i><i class="veggie-eye right"></i>
+        <i class="veggie-cheek left"></i><i class="veggie-cheek right"></i>
+        <i class="veggie-smile"></i>
+      </div>
+    </div>
+    <span class="visitor-bubble" id="tomatoBubble">Aha tamatar bade mazedaar! 🍅❤️</span>
+  </div>
+
+  <div class="cute-visitor left-side" id="cucumberVisitor">
+    <div class="cucumber-art">
+      <i class="cucumber-flower"></i>
+      <div class="cucumber-body">
+        <i class="cucumber-stripe s1"></i><i class="cucumber-stripe s2"></i>
+        <i class="veggie-eye left"></i><i class="veggie-eye right"></i>
+        <i class="veggie-cheek left"></i><i class="veggie-cheek right"></i>
+        <i class="veggie-smile"></i>
+      </div>
+    </div>
+    <span class="visitor-bubble" id="cucumberBubble">Crunchy-crunchy kheera salad ke saath! 🥒💚</span>
+  </div>
+
+  <div class="cute-visitor right-side" id="alooVisitor">
+    <span class="visitor-bubble" id="alooBubble">Main hoon har sabzi mein dalne wala Aloo! 🥔😋 Aur haan ek aur baat — sirf ₹4,599 mein monthly veg plan aur ₹5,999 mein non-veg plan!</span>
+    <div class="aloo-art">
+      <div class="aloo-body">
+        <i class="aloo-spot p1"></i><i class="aloo-spot p2"></i><i class="aloo-spot p3"></i><i class="aloo-spot p4"></i>
+        <i class="veggie-eye left"></i><i class="veggie-eye right"></i>
+        <i class="veggie-cheek left"></i><i class="veggie-cheek right"></i>
+        <i class="veggie-smile"></i>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const number='919456553818',byId=id=>document.getElementById(id);byId('date').min=new Date().toISOString().slice(0,10);
+let toastTimer;function sayToast(m){const t=byId('toastMessage');t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
+const menuStoreKey='akasaaDailyMenuV1';
+function loadDailyMenu(){
+  const saved=JSON.parse(localStorage.getItem(menuStoreKey)||'{}');
+  byId('lunchDish').textContent=saved.lunch||"Today's lunch menu will be updated here.";
+  byId('dinnerDish').textContent=saved.dinner||"Today's dinner menu will be updated here.";
+  byId('editLunch').value=saved.lunch||'';
+  byId('editDinner').value=saved.dinner||'';
+  byId('menuDate').textContent='Updated: '+(saved.date||new Date().toLocaleDateString('en-IN'));
+}
+byId('saveMenu').addEventListener('click',()=>{
+  const data={lunch:byId('editLunch').value.trim(),dinner:byId('editDinner').value.trim(),date:new Date().toLocaleDateString('en-IN')};
+  localStorage.setItem(menuStoreKey,JSON.stringify(data));loadDailyMenu();sayToast('Menu saved in this browser! 💚');showMascot('panda','Chef mode ON! Menu update ho gaya! 🐼');
+});
+byId('resetMenu').addEventListener('click',()=>{
+  localStorage.removeItem(menuStoreKey);loadDailyMenu();sayToast('Menu cleared.');showMascot('panda','Naya menu jab ready ho, mujhe bata dena! 🍲');
+});
+loadDailyMenu();
+
+const mascotRoster={
+  panda:{
+    el:byId('pandaVisitor'),
+    bubble:byId('pandaBubble'),
+    lines:[
+      'Hiii! Main hoon AKASAA ka chhota panda 🐼💚',
+      'Psst... aaj ka lunch menu check kiya? 🍱',
+      'Ghar par delivery chahiye? Address bhar do! 🏡',
+      'Chalo bye-bye, ab mere dost aayenge! 🐼👋'
+    ]
+  },
+  bunny:{
+    el:byId('bunnyVisitor'),
+    bubble:byId('bunnyBubble'),
+    lines:[
+      'Hop hop! Main hoon AKASAA ka cute bunny! 🐰🥕',
+      'Veg ₹4,599 ya Non-Veg ₹5,999 monthly plan dekha? ✨',
+      'Ghar jaisa swad, bina kisi jhanjhat ke! 🐰💚',
+      'Chalo bye-bye, phir milunga! 🐾'
+    ]
+  },
+  tomato:{
+    el:byId('tomatoVisitor'),
+    bubble:byId('tomatoBubble'),
+    lines:[
+      'Aha tamatar bade mazedaar! Laal-laal fresh sabzi! 🍅❤️',
+      'Tadka ho ya salad, AKASAA ka khana sabse best! 🍅✨',
+      'Bhookh lagi hai? Jaldi order kar lo! 😋🍅'
+    ]
+  },
+  cucumber:{
+    el:byId('cucumberVisitor'),
+    bubble:byId('cucumberBubble'),
+    lines:[
+      'Cool & crunchy kheera hazir hai! 🥒💚',
+      'Har tiffin ke saath fresh homely pyaar! 🥗✨',
+      'Ab main chalta hoon, khana enjoy karna! 🥒👋'
+    ]
+  },
+  aloo:{
+    el:byId('alooVisitor'),
+    bubble:byId('alooBubble'),
+    lines:[
+      'Main hoon har sabzi mein dalne wala Aloo! 🥔😋 Aur haan ek aur baat — sirf ₹4,599 mein monthly veg plan aur ₹5,999 mein non-veg plan!',
+      'Sabziyon ka raja Aloo bol raha hoon! 🥔👑 Sirf ₹4,599 mein monthly veg aur ₹5,999 mein non-veg plan — jaldi book karo!',
+      'Aloo bina kya swad, aur AKASAA bina kya tiffin! 🥔💚 Monthly veg ₹4,599 aur non-veg ₹5,999 only!'
+    ]
+  }
+};
+const mascotOrder=['panda','bunny','tomato','cucumber','aloo'];
+let mascotTurn=0;
+let activeHideTimer=null;
+let nextCycleTimer=null;
+
+function hideAllMascots(){
+  Object.values(mascotRoster).forEach(m=>m.el.classList.remove('active'));
+}
+
+function scheduleNextCycle(delayMs){
+  clearTimeout(nextCycleTimer);
+  nextCycleTimer=setTimeout(()=>{
+    if(document.visibilityState!=='visible'){
+      scheduleNextCycle(3000);
+      return;
+    }
+    const key=mascotOrder[mascotTurn%mascotOrder.length];
+    mascotTurn++;
+    showMascot(key);
+  },delayMs);
+}
+
+function showMascot(key,customLine){
+  const m=mascotRoster[key]||mascotRoster.panda;
+  clearTimeout(activeHideTimer);
+  clearTimeout(nextCycleTimer);
+  hideAllMascots();
+  requestAnimationFrame(()=>{
+    m.bubble.textContent=customLine||m.lines[Math.floor(Math.random()*m.lines.length)];
+    m.el.classList.add('active');
+  });
+  activeHideTimer=setTimeout(()=>{
+    m.el.classList.remove('active');
+    scheduleNextCycle(2600);
+  },4200);
+}
+
+function rain(kind){const list=kind==='Veg'?['🥕','🍅','🥦','🫛','🌽','🥬','🧅','🍆']:['🍗','🥚','🍳','🍗'];for(let i=0;i<18;i++){let x=document.createElement('span');x.className='foodDrop';x.textContent=list[Math.floor(Math.random()*list.length)];x.style.left=Math.random()*96+'vw';x.style.animationDelay=Math.random()*.55+'s';byId('foodRain').appendChild(x);setTimeout(()=>x.remove(),2300)}}
+function selectedFood(){return document.querySelector('input[name="food"]:checked').value}
+document.querySelectorAll('input[name="food"]').forEach(x=>x.addEventListener('change',()=>{
+  rain(x.value);
+  if(x.value==='Veg'){
+    const vegHost=Math.random()>.5?'tomato':'cucumber';
+    showMascot(vegHost,vegHost==='tomato'?'Yay! Laal-laal fresh veg vibes! 🍅💚':'Crunchy green veg vibes! 🥒💚');
+  } else {
+    showMascot('panda','Chicken & egg fans spotted! 🍗🥚🐼');
+  }
+}));
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{
+  const radio=document.querySelector('input[name="food"][value="'+a.dataset.pick+'"]');
+  if(radio){radio.checked=true;rain(a.dataset.pick);}
+}));
+document.querySelectorAll('[data-type]').forEach(a=>a.addEventListener('click',()=>{
+  byId('orderType').value=a.dataset.type;
+  if(a.dataset.type==='Monthly plan'){
+    const planLabel=a.dataset.pick==='Non-veg'?'Non-Veg Monthly Plan (₹5,999)':'Veg Monthly Plan (₹4,599)';
+    sayToast(planLabel+' selected! 💌');
+  } else {
+    sayToast(a.dataset.type+' selected! 💌');
+  }
+}));
+document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('focus',()=>sayToast('You got this! Fill it at your pace 💌')));
+document.querySelectorAll('a[href="#order"]').forEach(a=>a.addEventListener('click',()=>showMascot('bunny','Hop hop! Chalo yummy meal order karte hain! 🐰💚')));
+byId('orderForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>byId(id).value.trim();
+  const food=selectedFood();
+  const orderType=v('orderType');
+  const planPriceNote=orderType==='Monthly plan'?(food==='Veg'?' (₹4,599/month)':' (₹5,999/month)'):'';
+  const msg=[
+    'Hello AKASAA! I would like to place an order.',
+    'Name: '+v('name'),
+    'Mobile: '+v('phone'),
+    'Meal: '+food,
+    'Order type: '+orderType+planPriceNote,
+    'Meal time: '+v('time'),
+    'Quantity: '+v('quantity'),
+    'Required date: '+v('date'),
+    'Deliver to: '+v('deliveryPlace'),
+    'Requested delivery time: '+v('deliveryTime'),
+    'Delivery address: '+v('address'),
+    'Extra instructions: '+(v('notes')||'None')
+  ].join('\n');
+  showMascot('panda','Your order message is opening! See you on WhatsApp 💚');
+  window.open('https://wa.me/'+number+'?text='+encodeURIComponent(msg),'_blank');
+});
+
+scheduleNextCycle(1600);
+</script>
+</body></html>
+  
